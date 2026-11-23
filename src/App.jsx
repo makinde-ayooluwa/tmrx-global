@@ -1002,9 +1002,7 @@ function App() {
 
             <div className="flex items-center justify-between gap-3">
               <span className="text-sm text-[#64786a]">
-                Estimated {tradeType === "buy"
-                  ? "naira amount to send"
-                  : "naira amount to receive"}
+                Estimated naira amount
               </span>
 
               <span className="text-right text-base font-bold">
@@ -1552,45 +1550,45 @@ function App() {
 
                     {(isBuy || isSell) && (
                       <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#edf0ed] pt-4 sm:grid-cols-2 lg:grid-cols-3">
-  <div>
-    <p className="text-[10px] text-[#829087]">Coin amount</p>
-    <p className="mt-1 text-sm font-semibold text-[#23372b]">
-      {Number(transaction.coinAmount).toLocaleString("en-US", {
-        maximumFractionDigits: 8
-      })} {transaction.coin}
-    </p>
-  </div>
+                        <div>
+                          <p className="text-[10px] text-[#829087]">Coin amount</p>
+                          <p className="mt-1 text-sm font-semibold text-[#23372b]">
+                            {Number(transaction.coinAmount).toLocaleString("en-US", {
+                              maximumFractionDigits: 8
+                            })} {transaction.coin}
+                          </p>
+                        </div>
 
-  <div>
-    <p className="text-[10px] text-[#829087]">Network</p>
-    <p className="mt-1 text-sm font-semibold text-[#23372b]">
-      {transaction.network || "Not specified"}
-    </p>
-  </div>
+                        <div>
+                          <p className="text-[10px] text-[#829087]">Network</p>
+                          <p className="mt-1 text-sm font-semibold text-[#23372b]">
+                            {transaction.network || "Not specified"}
+                          </p>
+                        </div>
 
-  <div>
-    <p className="text-[10px] text-[#829087]">Order amount</p>
-    <p className="mt-1 text-sm font-semibold text-[#23372b]">
-      {formatNaira(transaction.orderAmount)}
-    </p>
-  </div>
+                        <div>
+                          <p className="text-[10px] text-[#829087]">Order amount</p>
+                          <p className="mt-1 text-sm font-semibold text-[#23372b]">
+                            {formatNaira(transaction.orderAmount)}
+                          </p>
+                        </div>
 
-  <div>
-    <p className="text-[10px] text-[#829087]">
-      Processing fee ({(Number(transaction.processingFeeRate ?? 0.03) * 100).toFixed(0)}%)
-    </p>
-    <p className="mt-1 text-sm font-semibold text-[#23372b]">
-      {formatNaira(transaction.processingFee)}
-    </p>
-  </div>
+                        <div>
+                          <p className="text-[10px] text-[#829087]">
+                            Processing fee ({(Number(transaction.processingFeeRate ?? 0.03) * 100).toFixed(0)}%)
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-[#23372b]">
+                            {formatNaira(transaction.processingFee)}
+                          </p>
+                        </div>
 
-  <div>
-    <p className="text-[10px] text-[#829087]">Settlement status</p>
-    <p className="mt-1 text-sm font-semibold capitalize text-[#23372b]">
-      {(transaction.settlementStatus || "not_started").replaceAll("_", " ")}
-    </p>
-  </div>
-</div>
+                        <div>
+                          <p className="text-[10px] text-[#829087]">Settlement status</p>
+                          <p className="mt-1 text-sm font-semibold capitalize text-[#23372b]">
+                            {(transaction.settlementStatus || "not_started").replaceAll("_", " ")}
+                          </p>
+                        </div>
+                      </div>
                     )}
                   </div>
                 );
@@ -1617,6 +1615,7 @@ function App() {
             )}
           </div>
           {/* Deposit Verification History */}
+
           <div className="mt-8 border-t border-[#edf0ed] pt-7">
             <div className="mb-5">
               <h2 className="text-lg font-bold text-[#23372b]">
@@ -1628,91 +1627,117 @@ function App() {
             </div>
 
             {depositTransactions.length > 0 ? (
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {depositTransactions.map((deposit) => {
                   const history = [...(deposit.verificationHistory || [])].sort(
                     (a, b) => new Date(a.checkedAt) - new Date(b.checkedAt)
                   );
 
                   return (
-                    <div
+                    <details
                       key={deposit._id}
-                      className="rounded-xl border border-[#edf0ed] p-4"
+                      className="group rounded-xl border border-[#edf0ed] bg-white"
                     >
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
+                      <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
+                        <div className="min-w-0 flex-1">
                           <p className="text-sm font-bold text-[#23372b]">
                             {deposit.coin} · {deposit.network}
                           </p>
+
                           <p className="mt-1 text-xs text-[#829087]">
-                            Amount: {String(deposit.amount)} {deposit.coin}
+                            {String(deposit.amount)} {deposit.coin}
+                            <span className="mx-2">·</span>
+                            {history.length} verification attempt(s)
                           </p>
-                          <p className="mt-1 break-all text-xs text-[#829087]">
-                            Transaction ID: {deposit.txId}
+
+                          <p className="mt-1 truncate text-xs text-[#829087]">
+                            TX: {deposit.txId}
                           </p>
                         </div>
 
-                        <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold capitalize text-amber-700">
-                          {deposit.status}
-                        </span>
-                      </div>
+                        <div className="flex items-center gap-3">
+                          <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold capitalize text-amber-700">
+                            {deposit.status}
+                          </span>
 
-                      <p className="mt-3 text-xs leading-5 text-[#64786a]">
-                        {deposit.verificationMessage || "No verification message available."}
-                      </p>
-<div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-  <div className="rounded-lg bg-[#f5f9f5] p-3">
-    <p className="text-[10px] text-[#829087]">
-      Settlement status
-    </p>
-    <p className="mt-1 text-xs font-semibold capitalize text-[#23372b]">
-      {(deposit.settlementStatus || "not_started").replaceAll("_", " ")}
-    </p>
-  </div>
+                          <svg
+                            className="h-4 w-4 shrink-0 text-[#64786a] transition-transform duration-200 group-open:rotate-180"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                          >
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
+                        </div>
+                      </summary>
 
-  <div className="rounded-lg bg-[#f5f9f5] p-3">
-    <p className="text-[10px] text-[#829087]">
-      Delivery status
-    </p>
-    <p className="mt-1 text-xs font-semibold capitalize text-[#23372b]">
-      {(deposit.deliveryStatus || "not_started").replaceAll("_", " ")}
-    </p>
-  </div>
-</div>
-                      <div className="mt-5 border-t border-[#edf0ed] pt-4">
-                        <p className="mb-4 text-xs font-bold text-[#23372b]">
-                          Verification timeline
+                      <div className="border-t border-[#edf0ed] p-4">
+                        <p className="text-xs leading-5 text-[#64786a]">
+                          {deposit.verificationMessage ||
+                            "No verification message available."}
                         </p>
 
-                        {history.length > 0 ? (
-                          <div className="space-y-4">
-                            {history.map((item, index) => (
-                              <div key={item._id || index} className="flex gap-3">
-                                <div className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#34834e]" />
-
-                                <div>
-                                  <p className="text-xs font-semibold capitalize text-[#23372b]">
-                                    {item.status}
-                                  </p>
-                                  <p className="mt-1 text-xs leading-5 text-[#64786a]">
-                                    {item.message}
-                                  </p>
-                                  <p className="mt-1 text-[10px] text-[#829087]">
-                                    {item.checkedAt
-                                      ? new Date(item.checkedAt).toLocaleString("en-NG")
-                                      : "Date unavailable"}
-                                  </p>
-                                </div>
-                              </div>
-                            ))}
+                        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                          <div className="rounded-lg bg-[#f5f9f5] p-3">
+                            <p className="text-[10px] text-[#829087]">
+                              Settlement status
+                            </p>
+                            <p className="mt-1 text-xs font-semibold capitalize text-[#23372b]">
+                              {(deposit.settlementStatus || "not_started").replaceAll("_", " ")}
+                            </p>
                           </div>
-                        ) : (
-                          <p className="text-xs text-[#829087]">
-                            No verification attempts recorded yet.
+
+                          <div className="rounded-lg bg-[#f5f9f5] p-3">
+                            <p className="text-[10px] text-[#829087]">
+                              Delivery status
+                            </p>
+                            <p className="mt-1 text-xs font-semibold capitalize text-[#23372b]">
+                              {(deposit.deliveryStatus || "not_started").replaceAll("_", " ")}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="mt-5 border-t border-[#edf0ed] pt-4">
+                          <p className="mb-4 text-xs font-bold text-[#23372b]">
+                            Verification timeline
                           </p>
-                        )}
+
+                          {history.length > 0 ? (
+                            <div className="max-h-80 space-y-4 overflow-y-auto pr-2">
+                              {history.map((item, index) => (
+                                <div
+                                  key={item._id || index}
+                                  className="flex gap-3"
+                                >
+                                  <div className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#34834e]" />
+
+                                  <div className="min-w-0 flex-1">
+                                    <p className="text-xs font-semibold capitalize text-[#23372b]">
+                                      {item.status}
+                                    </p>
+
+                                    <p className="mt-1 break-words text-xs leading-5 text-[#64786a]">
+                                      {item.message}
+                                    </p>
+
+                                    <p className="mt-1 text-[10px] text-[#829087]">
+                                      {item.checkedAt
+                                        ? new Date(item.checkedAt).toLocaleString("en-NG")
+                                        : "Date unavailable"}
+                                    </p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <p className="text-xs text-[#829087]">
+                              No verification attempts recorded yet.
+                            </p>
+                          )}
+                        </div>
                       </div>
-                    </div>
+                    </details>
                   );
                 })}
               </div>
@@ -1722,6 +1747,7 @@ function App() {
               </p>
             )}
           </div>
+
           {totalPages > 1 && (
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#edf0ed] pt-5">
               <p className="text-xs text-[#829087]">Page {currentPage} of {totalPages}</p>
@@ -2059,18 +2085,18 @@ function App() {
       await Swal.fire({
         icon: "success",
         title: "Order submitted!",
-        html: `
-                <div style="text-align:left">
-                    <p>Reference: <strong>${result.data.reference}</strong></p>
-                    <p>Order amount: <strong>${formatNaira(result.data.orderAmount)}</strong></p>
-                    <p>Processing fee (3%): <strong>${formatNaira(result.data.processingFee)}</strong></p>
-                    <p>Final amount: <strong>${formatNaira(result.data.finalAmount)}</strong></p>
-                    <p>Status: <strong>${result.data.status}</strong></p>
-                </div>
-                <!--<p style="margin-top:12px;font-size:12px;color:#829087">
-                    This is a demo order. No payment or cryptocurrency transfer has occurred.
-                </p>-->
-            `,
+        // html: `
+        //         <div style="text-align:left">
+        //             <p>Reference: <strong>${result.data.reference}</strong></p>
+        //             <p>Order amount: <strong>${formatNaira(result.data.orderAmount)}</strong></p>
+        //             <p>Processing fee (3%): <strong>${formatNaira(result.data.processingFee)}</strong></p>
+        //             <p>Final amount: <strong>${formatNaira(result.data.finalAmount)}</strong></p>
+        //             <p>Status: <strong>${result.data.status}</strong></p>
+        //         </div>
+        //         <!--<p style="margin-top:12px;font-size:12px;color:#829087">
+        //             This is a demo order. No payment or cryptocurrency transfer has occurred.
+        //         </p>-->
+        //     `,
         confirmButtonColor: "#059669"
       });
 
@@ -2307,16 +2333,16 @@ function App() {
             </div>
 
             {/* Notice */}
-            <div className="mt-6 flex items-start gap-2 rounded-xl bg-amber-50 p-4 text-xs leading-5 text-amber-800">
+            {/* <div className="mt-6 flex items-start gap-2 rounded-xl bg-amber-50 p-4 text-xs leading-5 text-amber-800">
               <Info size={17} className="mt-0.5 shrink-0" />
 
-              {/* <p>
+               <p>
                 This is a demonstration preview. Market prices
                 and estimated fees may change before an order
                 is submitted. No payment or cryptocurrency
                 transfer has occurred.
-              </p> */}
-            </div>
+              </p> 
+            </div> */}
 
             {/* Confirmation button */}
 
